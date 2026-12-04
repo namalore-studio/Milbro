@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ada kejutan buat kamu 🎁</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{--b1:#ffe3ec;--b2:#e6dcff;--ink:#3b2250;--card:rgba(255,255,255,.75);--a:#ff4f8b;--a2:#7c5cff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#2a1245;--b2:#0f1b4d;--ink:#fff1f7;--card:rgba(255,255,255,.1)}}
+:root[data-theme="dark"]{--b1:#2a1245;--b2:#0f1b4d;--ink:#fff1f7;--card:rgba(255,255,255,.1)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--b1),var(--b2));color:var(--ink);font:500 17px/1.5 Fredoka,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+[hidden]{display:none!important}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;opacity:.45}
+#bg span{position:absolute;top:0;animation:up linear infinite}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.sc{position:absolute;inset:0;display:flex;overflow-y:auto;opacity:0;visibility:hidden;transform:scale(.94);transition:.5s;z-index:1}
+.sc.on{opacity:1;visibility:visible;transform:none}
+.w{margin:auto;width:100%;max-width:420px;padding:20px;text-align:center}
+.sm{font-size:18px;margin:10px 0}
+.card{background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:16px 18px;box-shadow:0 10px 30px rgba(60,20,90,.15)}
+.btn{font:inherit;font-weight:600;font-size:19px;border:0;border-radius:999px;padding:14px 30px;margin-top:14px;color:#fff;background:linear-gradient(135deg,var(--a),var(--a2));box-shadow:0 8px 24px rgba(124,92,255,.4);cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+/* gift */
+#gift{display:inline-block;margin:26px 0 6px;cursor:pointer}
+#gift span{display:block;font-size:130px;line-height:1.1;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 12px 16px rgba(0,0,0,.25))}
+/* greeting */
+.lt span{display:inline-block;white-space:pre;opacity:0;animation:drop .8s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i)*55ms)}
+#h1{font-size:30px;font-weight:600}
+#h2{font-size:clamp(38px,12.5vw,60px);font-weight:600;color:var(--a);line-height:1.1;text-shadow:0 4px 0 rgba(0,0,0,.08)}
+/* balloons */
+.fld{position:relative;height:46vh;height:46dvh;min-height:280px}
+.bl{position:absolute;font-size:76px;line-height:1;background:none;border:0;padding:6px;cursor:pointer;filter:hue-rotate(var(--h));animation:sway 3s ease-in-out infinite alternate;animation-delay:var(--d)}
+#msg{min-height:104px;display:flex;align-items:center;justify-content:center}
+/* cake */
+.cake{margin:40px auto 14px;width:200px}
+.cs{display:flex;justify-content:center;gap:26px;height:30px}
+.c{position:relative;width:9px;height:30px;border-radius:3px;background:repeating-linear-gradient(135deg,#fff 0 6px,var(--a) 6px 12px)}
+.f{position:absolute;left:50%;bottom:100%;width:14px;height:24px;margin:0 0 2px -7px;background:radial-gradient(ellipse at 50% 70%,#fff,#ffd23f 45%,#ff7a18);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;transform-origin:50% 100%;animation:fl .25s infinite alternate;box-shadow:0 0 18px 6px rgba(255,170,40,.6);cursor:pointer;transition:.4s}
+.f::after{content:"";position:absolute;inset:-18px -14px}
+.f.o{animation:none;transform:scale(0);opacity:0;box-shadow:none}
+.t{margin:0 auto;border-radius:16px 16px 6px 6px}
+.t2{width:130px;height:48px;background:linear-gradient(#ffd6e5 0 30%,var(--a) 30%)}
+.t1{width:200px;height:60px;margin-top:-2px;background:linear-gradient(#fff 0 25%,var(--a2) 25%)}
+.pl{height:10px;margin:0 -15px;background:#fff;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+#cd{font-size:84px;font-weight:600;color:var(--a);line-height:1.1;min-height:92px}
+/* finale */
+#lt{text-align:left;white-space:pre-wrap;min-height:120px;font-size:16.5px}
+.v{perspective:800px;height:150px;margin:18px 0 6px;cursor:pointer}
+.v>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.v.f>div{transform:rotateY(180deg)}
+.fc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;border-radius:20px;color:#fff;font-weight:600;background:linear-gradient(135deg,var(--a),#ff9a5a);border:3px dashed rgba(255,255,255,.7);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bk{transform:rotateY(180deg);background:linear-gradient(135deg,var(--a2),var(--a))}
+#vm{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,5,40,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.vcd{width:100%;max-width:360px;max-height:100%;overflow-y:auto;box-sizing:border-box;padding:22px 20px;text-align:center;border-radius:26px;border:3px dashed var(--a);background:linear-gradient(160deg,var(--b1),var(--b2));box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.vcd h2{margin:6px 0;font-size:26px;line-height:1.2;color:var(--a)}
+.vcd ul{list-style:none;padding:0;margin:12px 0;text-align:left}
+.vcd li{padding:7px 0;border-bottom:1px dashed rgba(127,127,127,.35);font-size:16px}
+.vcd li:last-child{border:0}
+#vm:not([hidden]) .vcd{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.st{position:absolute;top:-60px;font-size:48px;line-height:1;background:none;border:0;padding:10px;cursor:pointer;animation:fall linear forwards}
+.qo{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:2px solid rgba(255,255,255,.5);border-radius:16px;padding:13px 14px;cursor:pointer}
+.qo.ok{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;border-color:transparent}
+.qo.x{animation:shk .35s;opacity:.5}
+@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(var(--fh)) rotate(360deg)}}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#mute{position:fixed;top:0;right:0;z-index:30;margin:calc(env(safe-area-inset-top,0px) + 10px) 12px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(60,20,90,.2)}
+@keyframes up{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-20deg) scale(.4)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{from{transform:translate(-6px,8px) rotate(-6deg)}to{transform:translate(6px,-14px) rotate(6deg)}}
+@keyframes fl{from{transform:scale(1) rotate(-3deg)}to{transform:scale(.92,1.1) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){#bg{display:none}.btn,#gift span,.bl{animation:none}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="fx"></canvas>
+<button id="mute" aria-label="Musik nyala/mati">🔊</button>
+
+<section class="sc on"><div class="w">
+  <p class="sm">psst… Mas, ada yang nungguin nih 👀</p>
+  <div id="gift"><span>🎁</span></div>
+  <p class="sm" id="hint">tap hadiahnya!</p>
+  <p class="sm"><small>🔊 nyalain suara HP-nya ya, ada lagunya</small></p>
+</div></section>
+
+<section class="sc"><div class="w">
+  <div class="lt" id="h1"></div>
+  <div class="lt" id="h2"></div>
+  <p class="sm" style="margin-top:18px">Hari ini giliran Mas jadi bintangnya ⭐<br>Ada beberapa kejutan kecil di depan, siap?</p>
+  <button class="btn" id="b1">Gas! 🚀</button>
+</div></section>
+
+<section class="sc"><div class="w">
+  <p class="sm">Pecahin balonnya satu-satu 🎈<br><b id="cnt">0/6 balon</b></p>
+  <div class="fld" id="fld"></div>
+  <div class="card" id="msg">Tiap balon ada pesannya, lho 😏</div>
+  <button class="btn" id="b2" hidden>Lanjut ⭐</button>
+</div></section>
+
+<section class="sc"><div class="w">
+  <p class="sm">Tangkap bintang kebaikan Mas! ⭐<br><b id="sc3">0/10 bintang</b></p>
+  <div class="fld" id="sky" style="overflow:hidden"></div>
+  <p class="sm" id="st" style="min-height:52px"></p>
+  <button class="btn" id="b3" hidden>Lanjut 🧠</button>
+</div></section>
+
+<section class="sc"><div class="w">
+  <p class="sm">Kuis kilat! 🧠 <b id="qn">1/3</b></p>
+  <div class="card" id="qq" style="font-weight:600;font-size:19px;min-height:84px;display:flex;align-items:center;justify-content:center"></div>
+  <div id="qa" style="display:grid;gap:10px;margin-top:14px"></div>
+  <p class="sm" id="qm" style="min-height:52px"></p>
+</div></section>
+
+<section class="sc"><div class="w">
+  <p class="sm" id="ct">Tiup lilinnya dong! Tap api-nya satu-satu 🕯️</p>
+  <div class="cake">
+    <div class="cs"><i class="c"><b class="f"></b></i><i class="c"><b class="f"></b></i><i class="c"><b class="f"></b></i></div>
+    <div class="t t2"></div><div class="t t1"></div><div class="pl"></div>
+  </div>
+  <div id="cd"></div>
+</div></section>
+
+<section class="sc"><div class="w">
+  <div class="card" id="lt"></div>
+  <div id="fin" hidden>
+    <p class="sm">Voucher tadi masih berlaku lho 😉</p>
+    <button class="btn" id="vbtn">Lihat voucher lagi 🎟️</button>
+    <p class="sm">Tap di mana aja buat kembang api 🎆</p>
+    <button class="btn" id="re">Ulang dari awal 🔁</button>
+  </div>
+</div></section>
+
+<div id="vm" hidden><div class="vcd">
+  <div style="font-size:54px;line-height:1.1">🎟️</div>
+  <h2>Voucher Treatment<br>Full Service 💆</h2>
+  <p class="sm">Spesial buat <b id="vn"></b><br>dari adikmu yang paling berterima kasih</p>
+  <ul>
+    <li>💆 Pijat dan relaksasi sampai ketiduran</li>
+    <li>🦶 Rendam kaki air hangat plus pijat kaki</li>
+    <li>🧖 Pijat kepala dan bahu biar pegelnya hilang</li>
+    <li>🍜 Habis itu makan enak, aku yang traktir dan layanin</li>
+    <li>☕ Mau ngobrol atau diem aja, Mas yang atur</li>
+  </ul>
+  <p class="sm"><small>Berlaku kapan aja, tinggal bilang. Mas ga perlu ngapa-ngapain, semuanya aku yang layanin 😎</small></p>
+  <button class="btn" id="vx">Siap, makasih ya! 🥰</button>
+</div></div>
+
+<script>
+const E=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0];
+const N=(decodeURIComponent(location.hash.slice(1)).trim()||'Mas Robeth').slice(0,16);
+const cols=['#ff4f8b','#ffd23f','#7c5cff','#34d3a0','#4cc9ff','#ff8a3d'];
+const M=['Makasih ya Mas, udah selalu siaga tiap aku butuh bantuan. Tinggal kabarin, Mas udah ada 🫡',
+'Pas aku lagi di bawah, Mas yang selalu ada duluan. Aku inget banget itu, dan ga bakal lupa 🥹',
+'Seumur-umur Mas ga pernah ngomelin aku. Sabar banget, baiknya kebangetan 😭',
+'Makasih juga udah baik banget sama keluargaku. Kebaikan Mas kerasa sampai ke semuanya 🏡💛',
+'Orang sebaik Mas pantes dapet yang baik-baik juga. Semoga tahun ini semesta balas semua kebaikannya ✨',
+'Semoga rezekinya lancar, hatinya tenang, dompetnya tebel 💸😂'];
+const L=`Hai ${N} 👋
+
+Jujur aku bingung mau nulis apa, soalnya kalau ditulis semua bisa tiga hari. Jadi singkat aja ya.
+
+Makasih ya Mas, udah selalu siaga dan selalu ada, apalagi pas aku lagi di titik paling bawah. Mas ga pernah sekali pun ngomelin aku, selalu sabar dan baik. Mas mungkin ga sadar, tapi itu berarti banget buat aku.
+
+Makasih juga udah baik banget sama aku dan keluargaku. Kebaikan Mas ga bakal kami lupain. Semoga umur baru ini bawa banyak hal baik, ketawa yang makin sering, dan beban yang makin ringan. Mas pantes bahagia, titik.
+
+Selamat ulang tahun, ${N}! Sayang banget sama Mas 🫶`;
+
+/* canvas particles */
+const cv=E('fx'),cx=cv.getContext('2d');let P=[],run=0;
+function rs(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+rs();addEventListener('resize',rs);
+function burst(x,y,n=40,o={}){for(let i=0;i<n;i++){const a=R()*6.283,s=R()*(o.p||7);P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(o.up||0),g:o.g??.18,l:0,m:o.m||90+R()*50,c:o.c||pick(cols),s:o.s||4+R()*5,sh:o.sh??1,r:R()*6,vr:R()*.3-.15})}go()}
+function rain(){for(let i=0;i<80;i++)P.push({x:R()*innerWidth,y:-10-R()*80,vx:R()*2-1,vy:R()*3+2,g:.02,l:0,m:260,c:pick(cols),s:6+R()*5,sh:1,r:R()*6,vr:R()*.3-.15});go()}
+function go(){if(!run){run=1;requestAnimationFrame(lp)}}
+function lp(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.l<p.m&&p.y<innerHeight+20);
+for(const p of P){p.vx*=.99;p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l++;cx.globalAlpha=Math.max(0,Math.min(1,(p.m-p.l)/30));cx.fillStyle=p.c;
+if(p.sh){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore()}else{cx.beginPath();cx.arc(p.x,p.y,p.s/2,0,6.3);cx.fill()}}
+cx.globalAlpha=1;if(P.length)requestAnimationFrame(lp);else run=0}
+function fw(x,y){burst(x,y,55,{p:6,g:.07,sh:0,s:5,m:70,c:`hsl(${R()*360|0} 100% 60%)`});burst(x,y,18,{p:3,g:.07,sh:0,s:3,m:60,c:'#fff'});tone(200+R()*200,.3,'sawtooth',.05);tone(600+R()*600,.1,'square',.05,.15)}
+
+/* sound + haptics */
+let ac;
+function tone(f,d=.15,t='sine',v=.15,at=0){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;o.type=t;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.start(n);o.stop(n+d)}catch(e){}}
+const fan=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.18,i*.09));
+const vb=n=>navigator.vibrate&&navigator.vibrate(n);
+const pp=el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
+
+/* musik */
+let mg,bgG,mOn=true,mt=0,mi=0;
+const MB=60/92,CH=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]],BS=[130.8,110,87.3,98],PN=[523,587,659,784,880,1047];
+const HB=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,1],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+function note(f,t,d,ty,v,dst){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;o.connect(g);g.connect(dst);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.start(t);o.stop(t+d+.05)}
+function bar(t,k){const c=CH[k];note(BS[k],t,MB*2,'sine',.16,bgG);note(BS[k],t+MB*2,MB*2,'sine',.12,bgG);
+c.forEach(f=>note(f,t,MB*4,'sine',.035,bgG));
+for(let i=0;i<8;i++)note(c[[0,1,2,1,2,1,0,1][i]]*2,t+i*MB/2,MB*.9,'triangle',.07,bgG);
+for(let b=0;b<4;b++)if(R()<.4)note(pick(PN),t+(b+.5)*MB,MB*1.5,'sine',.05,bgG)}
+function sched(){while(mt<ac.currentTime+1.5){bar(mt,mi++%4);mt+=MB*4}}
+function mu(){try{ac=ac||new AudioContext();if(ac.state!='running')ac.resume();
+if(!mg){mg=ac.createGain();mg.gain.value=mOn?.7:0;mg.connect(ac.destination);bgG=ac.createGain();bgG.connect(mg);mt=ac.currentTime+.15;sched();setInterval(sched,400)}}catch(e){}}
+function bday(){if(!mg)return;let t=ac.currentTime+.4;bgG.gain.setTargetAtTime(0,ac.currentTime,.3);
+HB.forEach(([f,b])=>{note(f,t,Math.max(.5,b*.88),'triangle',.22,mg);note(f*2,t,.4,'sine',.05,mg);t+=b*.55});
+setTimeout(()=>bgG.gain.setTargetAtTime(1,ac.currentTime,1.5),(t-ac.currentTime)*1000+300)}
+addEventListener('click',mu);addEventListener('touchend',mu);
+document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()});
+E('mute').onclick=()=>{mOn=!mOn;if(mg)mg.gain.setTargetAtTime(mOn?.7:0,ac.currentTime,.1);E('mute').textContent=mOn?'🔊':'🔇'};
+
+/* ambient emojis */
+for(let i=0;i<14;i++){const s=document.createElement('span');s.textContent=pick(['🎈','✨','💖','🎉','⭐','🎀','🍰']);s.style.cssText=`left:${R()*95}%;font-size:${16+R()*22}px;animation-duration:${9+R()*10}s;animation-delay:-${R()*15}s`;E('bg').append(s)}
+
+/* scenes */
+const S=[...document.querySelectorAll('.sc')];let sc=0;
+function show(i){sc=i;S.forEach((s,k)=>s.classList.toggle('on',k==i));if(i==1)hello();if(i==2)mkB();if(i==3)stars();if(i==4)quiz();if(i==6)final()}
+addEventListener('pointerdown',e=>{mu();
+if(sc==6)fw(e.clientX,e.clientY);else burst(e.clientX,e.clientY,10,{p:3,g:.08,sh:0,s:4,m:40,c:'#ffd23f'})});
+
+/* 0: hadiah */
+let gc=0;const H=['tap lagi! 👆','eh kok goyang-goyang… 😳','dikit lagi nih!! 🤭'],gf=E('gift');
+gf.onclick=()=>{gc++;vb(40);tone(260+gc*120,.12,'square',.08);
+if(gc<3){const a=10+gc*12;gf.animate([{transform:'rotate(0)'},{transform:`rotate(-${a}deg)`},{transform:`rotate(${a}deg)`},{transform:`rotate(-${a/2}deg)`},{transform:'rotate(0)'}],{duration:450});E('hint').textContent=H[gc]}
+else{const r=gf.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,90,{p:9});fan();vb([60,40,100]);
+gf.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.7) rotate(12deg)',opacity:0}],{duration:500,fill:'forwards'});E('hint').textContent='…';setTimeout(()=>show(1),500)}};
+
+/* 1: ucapan */
+function sp(el,t,o=0){el.textContent='';[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i+o);el.append(s)})}
+function hello(){sp(E('h1'),'Selamat Ulang Tahun,');sp(E('h2'),N+'!',20);
+setTimeout(()=>{burst(innerWidth/2,innerHeight*.35,70);fan();vb(80)},900);setTimeout(rain,1200)}
+E('b1').onclick=()=>show(2);
+
+/* 2: balon */
+let n=0;
+function mkB(){const f=E('fld');f.textContent='';n=0;E('cnt').textContent='0/6 balon';
+M.forEach((m,i)=>{const b=document.createElement('button');b.className='bl';b.textContent='🎈';
+b.style.cssText=`left:${i%2*46+R()*8}%;top:${(i/2|0)*31+R()*5}%;--h:${i*57}deg;--d:-${R()*3}s`;
+b.onclick=()=>{const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40,{p:6});tone(350+R()*450,.12,'square',.08);vb(30);b.remove();
+E('msg').textContent=m;pp(E('msg'));E('cnt').textContent=`${++n}/6 balon`;
+if(n==6){E('b2').hidden=false;fan();burst(innerWidth/2,innerHeight/2,80)}};f.append(b)})}
+E('b2').onclick=()=>show(3);
+
+/* 3: bintang */
+let sn=0,sI;
+function stars(){const f=E('sky');f.textContent='';sn=0;E('sc3').textContent='0/10 bintang';E('b3').hidden=true;E('st').textContent='tap bintangnya sebelum jatuh 👆';clearInterval(sI);
+sI=setInterval(()=>{if(sc!=3||sn>=10){clearInterval(sI);return}
+const b=document.createElement('button');b.className='st';b.textContent=pick(['⭐','🌟','💛','✨']);
+b.style.cssText=`left:${R()*75+3}%;animation-duration:${2.6+R()*1.6}s;--fh:${f.offsetHeight+80}px`;
+b.onanimationend=()=>b.remove();
+b.onpointerdown=()=>{if(sn>=10)return;const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,25,{p:5});tone(300+sn*70,.12,'triangle',.12);vb(25);b.remove();E('sc3').textContent=`${++sn}/10 bintang`;
+if(sn==10){f.textContent='';E('st').textContent='Mantap! Bintangnya sebanyak kebaikan Mas 🌟';fan();burst(innerWidth/2,innerHeight/2,80);E('b3').hidden=false}};
+f.append(b)},650)}
+E('b3').onclick=()=>show(4);
+
+/* 4: kuis */
+const Q=[['Pas aku lagi di bawah, siapa yang selalu siaga?',['Tukang bakso lewat 🍢',`${N} 🦸`,'Tetangga sebelah 🏠'],1,'Betul! Selalu ada, ga pake nanya 🫡'],
+['Berapa kali Mas pernah ngomelin aku?',['Sering banget 😤','Kadang-kadang 🤔','Nol. Ga pernah sama sekali 😇'],2,'Bener banget! Sabarnya level dewa 🙏'],
+['Siapa yang baik banget sama aku dan keluargaku?',[`${N}, no debat 🏆`,`${N}, tanpa saingan 🥇`,`${N}, titik 😤`],-1,'Semua jawabannya bener, soalnya emang cuma Mas 😆']];
+let qi=0;
+function quiz(){qi=0;nq()}
+function nq(){const q=Q[qi],a=E('qa');E('qn').textContent=`${qi+1}/3`;E('qq').textContent=q[0];pp(E('qq'));E('qm').textContent='';a.textContent='';
+q[1].forEach((t,i)=>{const b=document.createElement('button');b.className='qo';b.textContent=t;
+b.onclick=()=>{if(q[2]<0||i==q[2]){b.classList.add('ok');tone(660,.15,'triangle',.15);fan();burst(innerWidth/2,innerHeight*.5,50);vb(40);E('qm').textContent=q[3];[...a.children].forEach(x=>x.disabled=true);setTimeout(()=>++qi<3?nq():show(5),1800)}
+else{b.classList.add('x');b.disabled=true;tone(150,.25,'sawtooth',.1);vb(80);E('qm').textContent='Yah salah 😝 coba lagi!'}};a.append(b)})}
+
+/* 5: kue */
+let lit=3;const CT=['Yeay satu padam! 2 lagi 😆','Dikit lagi, tinggal satu! 🤏'];
+document.querySelectorAll('.f').forEach(f=>f.onclick=()=>{if(f.classList.contains('o'))return;f.classList.add('o');
+const r=f.getBoundingClientRect();burst(r.left+r.width/2,r.top,10,{p:1.5,g:-.03,sh:0,s:9,m:50,c:'#aaa',up:1});tone(700-lit*80,.2,'triangle',.12);vb(20);
+if(--lit)E('ct').textContent=CT[2-lit];else wish()});
+function wish(){E('ct').innerHTML='Make a wish dulu… 🌠<br>pejam mata, bisikin dalam hati 🤫';let k=3;const cd=E('cd');cd.textContent=k;pp(cd);
+const t=setInterval(()=>{k--;if(k){cd.textContent=k;pp(cd);tone(400+k*100,.2,'triangle',.12)}
+else{clearInterval(t);cd.textContent='✨';pp(cd);fan();rain();setTimeout(()=>show(6),1300)}},1000)}
+
+/* 4: surat + kembang api */
+let tm;const lt=E('lt');
+function fin(){clearInterval(tm);lt.textContent=L;if(E('fin').hidden){E('fin').hidden=false;pp(E('fin'));E('fin').scrollIntoView({behavior:'smooth',block:'end'});setTimeout(()=>E('vbtn').click(),1500)}}
+function final(){fan();bday();[300,1000,1800].forEach((d,i)=>setTimeout(()=>fw(innerWidth*(.2+.3*i),innerHeight*.28),d));
+let i=0;lt.textContent='';tm=setInterval(()=>{lt.textContent=L.slice(0,++i);if(i>=L.length)fin()},20)}
+lt.onclick=fin;
+E('vbtn').onclick=()=>{E('vn').textContent=N;E('vm').hidden=false;vb([40,30,80]);fan();burst(innerWidth/2,innerHeight/2,100,{p:9})};E('vx').onclick=()=>{E('vm').hidden=true};
+E('re').onclick=()=>location.reload();
+</script>
+</body>
+</html>
